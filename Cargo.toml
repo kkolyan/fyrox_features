@@ -1,13 +1,14 @@
-
 [workspace]
 members = ["editor", "executor", "executor-wasm", "executor-android", "game", "game-dylib"]
 resolver = "2"
 
+exclude = ["engine"]
+
 [workspace.dependencies.fyrox]
-version = " 1.0.0-rc.1"
+path = "engine/fyrox"
 default-features = false
 [workspace.dependencies.fyroxed_base]
-version = " 1.0.0-rc.1"
+path = "engine/editor"
 default-features = false
 
 # Separate build profiles for hot reloading. These profiles ensures that build artifacts for
