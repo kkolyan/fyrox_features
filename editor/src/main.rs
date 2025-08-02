@@ -1,18 +1,29 @@
 //! Editor with your game connected to it as a plugin.
-use fyroxed_base::{fyrox::event_loop::EventLoop, Editor, StartupData, fyrox::core::log::Log};
+use fyrox_features::my_resource::CustomResource;
+use fyroxed_base::plugins::inspector::editors::resource::ResourceFieldPropertyEditorDefinition;
+use fyroxed_base::plugins::inspector::InspectorPlugin;
+use fyroxed_base::{fyrox::core::log::Log, fyrox::event_loop::EventLoop, Editor, StartupData};
 
 fn main() {
     Log::set_file_name("fyrox_features.log");
 
     let event_loop = EventLoop::new().unwrap();
-    let mut editor = Editor::new(
-        Some(StartupData {
-            working_directory: Default::default(),
-            scenes: vec!["data/scene.rgs".into()],
-        }),
-    );
+    let mut editor = Editor::new(Some(StartupData {
+        working_directory: Default::default(),
+        scenes: vec!["data/scene.rgs".into()],
+    }));
 
-     // Dynamic linking with hot reloading.
+    editor
+        .plugins
+        .get::<InspectorPlugin>()
+        .property_editors
+        .insert(
+            ResourceFieldPropertyEditorDefinition::<CustomResource>::new(
+                editor.message_sender.clone(),
+            ),
+        );
+
+    // Dynamic linking with hot reloading.
     #[cfg(feature = "dylib")]
     {
         #[cfg(target_os = "windows")]

@@ -1,6 +1,12 @@
 //! Game project.
+
+pub mod my_resource;
+pub mod my_script;
+
 use fyrox::{
-    core::pool::Handle, core::visitor::prelude::*, core::reflect::prelude::*,
+    core::pool::Handle,
+    core::reflect::prelude::*,
+    core::visitor::prelude::*,
     event::Event,
     gui::message::UiMessage,
     plugin::{Plugin, PluginContext, PluginRegistrationContext},
@@ -9,6 +15,8 @@ use fyrox::{
 use std::path::Path;
 
 // Re-export the engine.
+use crate::my_resource::CustomResourceLoader;
+use crate::my_script::MyScript;
 pub use fyrox;
 
 #[derive(Default, Visit, Reflect, Debug)]
@@ -19,6 +27,11 @@ pub struct Game {
 
 impl Plugin for Game {
     fn register(&self, _context: PluginRegistrationContext) {
+        _context
+            .serialization_context
+            .script_constructors
+            .add::<MyScript>("MyScript");
+        _context.resource_manager.add_loader(CustomResourceLoader);
         // Register your scripts here.
     }
 
@@ -36,19 +49,11 @@ impl Plugin for Game {
         // Add your global update code here.
     }
 
-    fn on_os_event(
-        &mut self,
-        _event: &Event<()>,
-        _context: PluginContext,
-    ) {
+    fn on_os_event(&mut self, _event: &Event<()>, _context: PluginContext) {
         // Do something on OS event here.
     }
 
-    fn on_ui_message(
-        &mut self,
-        _context: &mut PluginContext,
-        _message: &UiMessage,
-    ) {
+    fn on_ui_message(&mut self, _context: &mut PluginContext, _message: &UiMessage) {
         // Handle UI events here.
     }
 
