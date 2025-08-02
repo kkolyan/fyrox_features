@@ -56,8 +56,10 @@ impl ResourceLoader for CustomResourceLoader {
 
     fn load(&self, path: PathBuf, io: Arc<dyn ResourceIo>) -> BoxedLoaderFuture {
         Box::pin(async move {
-            match io::load_file(&path).await {
+            println!("Loading {:?}", path);
+            match io.load_file(&path).await {
                 Ok(content) => {
+                    println!("Loaded!");
                     let my_resource = CustomResource {
                         path,
                         some_data: String::from_utf8(content).unwrap(),
@@ -65,7 +67,10 @@ impl ResourceLoader for CustomResourceLoader {
 
                     Ok(LoaderPayload::new(my_resource))
                 }
-                Err(err) => Err(LoadError::new("Failed to load resource")),
+                Err(err) => {
+                    println!("Not Loaded! {}", err);
+                    Err(LoadError::new("Failed to load resource"))
+                }
             }
         })
     }
