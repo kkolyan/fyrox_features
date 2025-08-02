@@ -1,8 +1,10 @@
 use fyrox::asset::io::ResourceIo;
 use fyrox::asset::loader::{BoxedLoaderFuture, LoaderPayload, ResourceLoader};
 use fyrox::asset::state::LoadError;
-use fyrox::asset::ResourceData;
+use fyrox::asset::{Resource, ResourceData};
 use fyrox::core::io;
+use fyrox::core::pool::Handle;
+use fyrox::scene::node::Node;
 use fyrox::{
     core::{reflect::prelude::*, type_traits::prelude::*, visitor::prelude::*},
     event::Event,
@@ -20,6 +22,10 @@ pub struct CustomResource {
     // You resource must store the path.
     path: PathBuf,
     some_data: String,
+    some_number: f32,
+    some_node: Handle<Node>,
+    some_resource: Option<Resource<CustomResource>>,
+    more_data: Vec<f32>,
 }
 
 impl ResourceData for CustomResource {
@@ -63,6 +69,10 @@ impl ResourceLoader for CustomResourceLoader {
                     let my_resource = CustomResource {
                         path,
                         some_data: String::from_utf8(content).unwrap(),
+                        some_number: 0.0,
+                        some_node: Default::default(),
+                        some_resource: None,
+                        more_data: vec![],
                     };
 
                     Ok(LoaderPayload::new(my_resource))

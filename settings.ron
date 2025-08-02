@@ -492,42 +492,37 @@
         ),
     ),
     scene_settings: {
-        "data/scene.rgs": (
+        "unnamed.rgs": (
             camera_settings: (
-                position: (-9.911619, 11.25133, -15.718346),
-                yaw: -8.809994,
-                pitch: -1.1892034,
+                position: (0.0, 1.0, 0.0),
+                yaw: 0.0,
+                pitch: 0.0,
                 projection: Perspective((
                     fov: 1.3089969,
                     z_near: 0.025,
                     z_far: 128.0,
                 )),
             ),
-            node_infos: {
-                (
-                    index: 0,
-                    generation: 1,
-                ): (
-                    is_expanded: true,
-                ),
-                (
-                    index: 3,
-                    generation: 1,
-                ): (
-                    is_expanded: true,
-                ),
-                (
-                    index: 1,
-                    generation: 1,
-                ): (
-                    is_expanded: true,
-                ),
-            },
+            node_infos: {},
+        ),
+        "data/scene.rgs": (
+            camera_settings: (
+                position: (0.0, 1.0, 0.0),
+                yaw: 0.0,
+                pitch: 0.0,
+                projection: Perspective((
+                    fov: 1.3089969,
+                    z_near: 0.025,
+                    z_far: 128.0,
+                )),
+            ),
+            node_infos: {},
         ),
     },
     recent: (
         scenes: [
             "data/scene.rgs",
+            "unnamed.rgs",
         ],
     ),
     windows: (
